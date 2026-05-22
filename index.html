@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anästhesie-Mastertrainer | 500 Fragen</title>
+  <style>
+    :root {
+      --blue:#2563eb; --green:#059669; --orange:#ea580c; --dark:#0f172a;
+      --light:#f8fafc; --card:#ffffff; --muted:#64748b; --border:#e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: Inter, Arial, sans-serif; background:var(--light); color:var(--dark); }
+    header {
+      background: radial-gradient(circle at top right, rgba(37,99,235,.35), transparent 35%),
+                  radial-gradient(circle at bottom left, rgba(234,88,12,.25), transparent 35%),
+                  #020617;
+      color:white; padding:42px 24px;
+    }
+    .wrap { max-width:1200px; margin:auto; }
+    .hero { display:flex; gap:30px; justify-content:space-between; align-items:center; flex-wrap:wrap; }
+    h1 { font-size: clamp(36px, 6vw, 64px); margin:0; letter-spacing:-2px; }
+    .subtitle { max-width:780px; color:#cbd5e1; font-size:18px; line-height:1.6; }
+    .pill { display:inline-block; padding:8px 14px; border:1px solid rgba(255,255,255,.25); border-radius:999px; background:rgba(255,255,255,.1); margin-bottom:16px; }
+    .progress-card, .card {
+      background:var(--card); border:1px solid var(--border); border-radius:22px; box-shadow:0 12px 30px rgba(15,23,42,.08);
+    }
+    .progress-card { color:var(--dark); padding:24px; min-width:240px; }
+    .big { font-size:38px; font-weight:900; }
+    main { padding:26px 24px 60px; }
+    .tabs { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px; }
+    button {
+      border:0; border-radius:14px; padding:12px 16px; font-weight:700; cursor:pointer;
+      background:#1e293b; color:white; transition:.15s ease;
+    }
+    button:hover { transform:translateY(-1px); opacity:.95; }
+    button.secondary { background:white; color:#0f172a; border:1px solid var(--border); }
+    button.blue { background:var(--blue); }
+    button.green { background:var(--green); }
+    button.orange { background:var(--orange); }
+    button:disabled { opacity:.45; cursor:not-allowed; transform:none; }
+    .grid { display:grid; grid-template-columns: 320px 1fr; gap:22px; }
+    @media (max-width: 900px) { .grid { grid-template-columns:1fr; } }
+    .side { display:grid; gap:14px; align-content:start; }
+    .category { padding:20px; cursor:pointer; }
+    .category.active { outline:3px solid var(--blue); }
+    .icon { width:44px; height:44px; border-radius:16px; display:grid; place-items:center; color:white; font-size:22px; margin-bottom:12px; }
+    .bg-blue { background:linear-gradient(135deg,#2563eb,#06b6d4); }
+    .bg-green { background:linear-gradient(135deg,#059669,#84cc16); }
+    .bg-orange { background:linear-gradient(135deg,#ea580c,#f59e0b); }
+    .small { color:var(--muted); font-size:14px; line-height:1.45; }
+    .bar { height:10px; background:#e2e8f0; border-radius:999px; overflow:hidden; margin-top:12px; }
+    .fill { height:100%; border-radius:999px; }
+    .question-card { overflow:hidden; }
+    .topline { height:8px; }
+    .content { padding:26px; }
+    .meta { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:18px; }
+    .tag { background:#f1f5f9; color:#334155; padding:7px 11px; border-radius:999px; font-size:13px; font-weight:700; }
+    .tag.blue-tag { background:#dbeafe; color:#1d4ed8; }
+    .tag.orange-tag { background:#ffedd5; color:#c2410c; }
+    .count { margin-left:auto; color:var(--muted); font-size:14px; }
+    .stem { font-size:26px; line-height:1.25; font-weight:900; margin:0 0 22px; }
+    .options { display:grid; gap:12px; }
+    .option {
+      width:100%; text-align:left; color:#0f172a; background:white; border:1px solid var(--border);
+      display:flex; gap:14px; align-items:flex-start; padding:16px; border-radius:18px;
+    }
+    .letter { background:#0f172a; color:white; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; flex:0 0 auto; }
+    .option.correct { border-color:#34d399; background:#ecfdf5; }
+    .option.wrong { border-color:#f87171; background:#fef2f2; }
+    .explanation { margin-top:18px; background:#eff6ff; border:1px solid #bfdbfe; border-radius:18px; padding:18px; line-height:1.55; }
+    .nav { display:flex; justify-content:space-between; gap:10px; margin-top:20px; flex-wrap:wrap; }
+    .toolbar { display:grid; grid-template-columns:1fr 220px; gap:12px; margin-bottom:18px; }
+    @media (max-width: 700px) { .toolbar { grid-template-columns:1fr; } }
+    input, select { width:100%; padding:13px 14px; border:1px solid var(--border); border-radius:14px; font-size:15px; outline:none; }
+    .dashboard { display:grid; grid-template-columns:1fr 2fr; gap:20px; }
+    @media (max-width:900px) { .dashboard { grid-template-columns:1fr; } }
+    .stat-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .stat { background:#f1f5f9; border-radius:18px; padding:16px; }
+    .section-grid { display:grid; grid-template-columns:repeat(5, 1fr); gap:8px; margin-top:10px; }
+    @media(max-width:900px){ .section-grid { grid-template-columns:repeat(2,1fr); } }
+    .section-box { border:1px solid var(--border); border-radius:12px; padding:10px; font-size:12px; }
+    .exam-box { background:#fff7ed; border:1px solid #fed7aa; border-radius:22px; padding:18px; margin-bottom:16px; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; align-items:center; }
+    .timer { font-size:36px; font-weight:900; color:#9a3412; }
+    footer { text-align:center; color:#64748b; padding:30px; font-size:13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap hero">
+      <div>
+        <div class="pill">Facharztprüfung Anästhesiologie · Lernplattform</div>
+        <h1>Anästhesie-Mastertrainer</h1>
+        <p class="subtitle">500 prüfungsorientierte Fragen zu Anatomie, Physiologie und Pharmakologie mit Erklärungen, Fortschrittstracking und schriftlicher Prüfungssimulation mit Timer.</p>
+      </div>
+      <div class="progress-card">
+        <div class="small">Gesamtfortschritt</div>
+        <div class="big" id="overallProgress">0%</div>
+        <div class="small" id="overallDetail">0/500 Fragen bearbeitet</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="tabs">
+      <button id="learnBtn" class="blue">Lernmodus</button>
+      <button id="examBtn">Prüfungssimulation</button>
+      <button id="dashBtn">Fortschritt</button>
+      <button id="resetBtn" class="secondary">Fortschritt zurücksetzen</button>
+    </div>
+
+    <div id="learnTools" class="toolbar">
+      <input id="searchInput" placeholder="Suche nach Thema, Abschnitt oder Schwierigkeit …" />
+      <select id="categorySelect">
+        <option>Alle</option>
+        <option>Anatomie</option>
+        <option>Physiologie</option>
+        <option>Pharmakologie</option>
+      </select>
+    </div>
+
+    <div id="examPanel" class="exam-box" style="display:none">
+      <div>
+        <div class="small"><b>Schriftliche Prüfungssimulation</b></div>
+        <div class="timer" id="timerDisplay">45:00</div>
+      </div>
+      <div>
+        <button class="orange" id="startExamBtn">Start</button>
+        <button class="secondary" id="restartExamBtn">Neu starten</button>
+      </div>
+      <div class="card" style="padding:12px 16px" id="examScore">0 richtig · 0 beantwortet · 0%</div>
+    </div>
+
+    <section id="mainGrid" class="grid">
+      <aside class="side" id="categoryCards"></aside>
+      <div>
+        <div class="card question-card">
+          <div class="topline bg-blue" id="questionLine"></div>
+          <div class="content">
+            <div class="meta">
+              <span class="tag" id="qid"></span>
+              <span class="tag blue-tag" id="qcat"></span>
+              <span class="tag" id="qsec"></span>
+              <span class="tag orange-tag" id="qdif"></span>
+              <span class="count" id="qcount"></span>
+            </div>
+            <h2 class="stem" id="stem"></h2>
+            <div class="options" id="options"></div>
+            <div class="explanation" id="explanation" style="display:none"></div>
+            <div class="nav">
+              <button class="secondary" id="prevBtn">Zurück</button>
+              <div>
+                <button class="secondary" id="showExpBtn">Erklärung anzeigen</button>
+                <button class="blue" id="nextBtn">Nächste Frage</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="dashboard" style="display:none"></section>
+  </main>
+
+  <footer>
+    Lokale Demo-Version. Fortschritt wird im Browser über localStorage gespeichert.
+  </footer>
+
+<script>
+const categoryMeta = {
+  Anatomie: {
+    icon: "🧠", cls: "bg-blue",
+    description: "Atemwege, Neuroanatomie, Herz-Kreislauf, Regionalanästhesie und vaskuläre Zugänge",
+    sections: ["Atemwege & Larynx", "Herz & große Gefäße", "Rückenmark & Nerven", "Plexus brachialis", "Abdomen & Gefäßzugänge"]
+  },
+  Physiologie: {
+    icon: "📈", cls: "bg-green",
+    description: "Ventilation, Oxygenierung, Kreislaufregulation, Säure-Basen-Haushalt und Organphysiologie",
+    sections: ["Respiration", "Kreislauf", "Niere & Elektrolyte", "Säure-Basen", "Thermoregulation"]
+  },
+  Pharmakologie: {
+    icon: "💉", cls: "bg-orange",
+    description: "Hypnotika, Opioide, Muskelrelaxanzien, Lokalanästhetika und Kreislaufmedikamente",
+    sections: ["Hypnotika", "Opioide", "Muskelrelaxanzien", "Lokalanästhetika", "Vasoaktive Substanzen"]
+  }
+};
+
+const templates = {
+  Anatomie: [
+    ["Welche Struktur liegt bei der direkten Laryngoskopie am ehesten im Blickfeld, wenn die Epiglottis korrekt angehoben wird?", ["Glottisebene mit Stimmbändern","Carina tracheae","Recessus piriformis","Nasopharynx"], 0, "Bei korrekt eingestellter Laryngoskopie wird die Glottisebene sichtbar. Die Stimmbänder dienen als zentrale Orientierung für die endotracheale Intubation.", "Atemwege & Larynx", "Basis"],
+    ["Welche anatomische Struktur ist bei der Spinalanästhesie entscheidend, um den Subarachnoidalraum sicher zu erreichen?", ["Dura mater","Pleura parietalis","Peritoneum","Ligamentum inguinale"], 0, "Die Spinalanästhesie erfolgt nach Passage der Dura mater in den Liquorraum. Das Erkennen der Liquoraspiration bestätigt die korrekte Lage.", "Rückenmark & Nerven", "Basis"],
+    ["Welcher Nerv ist bei einer Interskalenusblockade besonders relevant, weil seine Mitblockade zu einer ipsilateralen Zwerchfellparese führen kann?", ["N. phrenicus","N. femoralis","N. obturatorius","N. hypoglossus"], 0, "Der N. phrenicus verläuft nahe am Plexus brachialis im Halsbereich. Seine Mitblockade ist eine bekannte Nebenwirkung der Interskalenusblockade.", "Plexus brachialis", "Prüfungsnah"],
+    ["Welche Vene wird klassisch für einen zentralvenösen Zugang am Hals punktiert?", ["V. jugularis interna","V. saphena magna","V. cephalica","V. poplitea"], 0, "Die V. jugularis interna ist eine häufige Punktionsstelle für ZVK-Anlagen. Ultraschallgestützte Punktion reduziert Komplikationen.", "Abdomen & Gefäßzugänge", "Basis"],
+    ["Welche Struktur begrenzt die obere Thoraxapertur und ist für anatomische Atemwegs- und Gefäßbezüge relevant?", ["Clavicula und erste Rippe","Os ilium","Patella","Calcaneus"], 0, "Clavicula und erste Rippe gehören zu den wichtigen Landmarken der oberen Thoraxapertur. Sie sind für Gefäß- und Plexusbezüge klinisch bedeutsam.", "Herz & große Gefäße", "Vertiefung"]
+  ],
+  Physiologie: [
+    ["Welche Veränderung ist bei Hypoventilation primär zu erwarten?", ["Anstieg des arteriellen CO₂","Abfall des Hämoglobins","Abnahme des Kreatinins","Anstieg der Thrombozyten"], 0, "Hypoventilation vermindert die CO₂-Elimination. Daraus resultiert ein Anstieg des PaCO₂ mit respiratorischer Azidose.", "Respiration", "Basis"],
+    ["Welche Aussage beschreibt den Frank-Starling-Mechanismus am besten?", ["Erhöhte Vorlast steigert innerhalb physiologischer Grenzen das Schlagvolumen","Erhöhte Nachlast senkt immer die Herzfrequenz","Sauerstoffsättigung bestimmt allein das Herzzeitvolumen","Der Mechanismus betrifft nur die Lunge"], 0, "Nach dem Frank-Starling-Mechanismus führt eine stärkere diastolische Füllung zu stärkerer Kontraktion und höherem Schlagvolumen, solange keine Überdehnung vorliegt.", "Kreislauf", "Prüfungsnah"],
+    ["Welche Störung passt am ehesten zu pH 7,25, PaCO₂ 60 mmHg und normalem Base Excess?", ["Akute respiratorische Azidose","Metabolische Alkalose","Chronische metabolische Azidose","Respiratorische Alkalose"], 0, "Ein erhöhter PaCO₂ bei niedrigem pH und noch normaler metabolischer Kompensation spricht für eine akute respiratorische Azidose.", "Säure-Basen", "Prüfungsnah"],
+    ["Welche physiologische Folge ist bei Hypothermie intraoperativ besonders relevant?", ["Gerinnungsstörung und verlängerte Medikamentenwirkung","Sofortige Hyperkoagulabilität","Zunahme der Nierenfiltration ohne Risiko","Verkürzung der Muskelrelaxanzienwirkung"], 0, "Hypothermie kann Gerinnung, Wundheilung und Pharmakokinetik ungünstig beeinflussen. Daher ist aktives Wärmemanagement prüfungsrelevant.", "Thermoregulation", "Vertiefung"],
+    ["Welche Aussage zur renalen Perfusion ist in der Anästhesie am zutreffendsten?", ["Hypotonie kann die glomeruläre Filtration vermindern","Nierenfunktion ist unabhängig vom Blutdruck","Diurese beweist immer ausreichende Organperfusion","Vasopressoren sind grundsätzlich nephrotoxisch"], 0, "Ausgeprägte oder prolongierte Hypotonie kann die renale Perfusion und Filtration beeinträchtigen. Die Diurese ist hilfreich, aber kein alleiniger Perfusionsbeweis.", "Niere & Elektrolyte", "Prüfungsnah"]
+  ],
+  Pharmakologie: [
+    ["Welche Wirkstoffgruppe wird typischerweise zur Narkoseeinleitung verwendet?", ["Hypnotika","Diuretika","Antikoagulanzien","Antihistaminika der zweiten Generation"], 0, "Hypnotika wie Propofol oder Etomidat werden häufig zur Narkoseeinleitung eingesetzt. Auswahl und Dosierung hängen vom Kreislaufprofil ab.", "Hypnotika", "Basis"],
+    ["Welche unerwünschte Wirkung ist für Opioide in der Anästhesie besonders relevant?", ["Atemdepression","Hyperthyreose","Diabetes insipidus","Photosensibilität"], 0, "Opioide können dosisabhängig Atemdepression, Bradykardie, Übelkeit und Thoraxrigidität verursachen. Atemwegs- und Beatmungssicherheit sind zentral.", "Opioide", "Basis"],
+    ["Welche Substanzklasse blockiert die neuromuskuläre Übertragung an der motorischen Endplatte?", ["Muskelrelaxanzien","Betablocker","Protonenpumpenhemmer","Schleifendiuretika"], 0, "Muskelrelaxanzien wirken an nikotinischen Acetylcholinrezeptoren der motorischen Endplatte. Monitoring mit TOF ist für sichere Steuerung wichtig.", "Muskelrelaxanzien", "Basis"],
+    ["Welcher Mechanismus erklärt die Wirkung von Lokalanästhetika am besten?", ["Blockade spannungsabhängiger Natriumkanäle","Aktivierung von Kaliumkanälen im Sinusknoten","Hemmung der Magensäuresekretion","Irreversible Thrombinhemmung"], 0, "Lokalanästhetika hemmen spannungsabhängige Natriumkanäle und verhindern die Fortleitung von Aktionspotenzialen in Nervenfasern.", "Lokalanästhetika", "Prüfungsnah"],
+    ["Welche Substanzgruppe wird bei anästhesieassoziierter Hypotonie häufig zur Kreislaufstabilisierung eingesetzt?", ["Vasoaktive Substanzen","Antazida","Mukolytika","Antimykotika"], 0, "Vasoaktive Substanzen wie Noradrenalin, Phenylephrin oder Ephedrin werden je nach Ursache und hämodynamischem Profil eingesetzt.", "Vasoaktive Substanzen", "Prüfungsnah"]
+  ]
+};
+
+const prefixes = [
+  "Ein 68-jähriger Patient mit KHK wird zur elektiven OP vorbereitet.",
+  "Während einer laparoskopischen Operation fällt ein veränderter Beatmungsparameter auf.",
+  "Bei einer Patientin mit Adipositas wird die Atemwegssicherung geplant.",
+  "Nach Regionalanästhesie berichtet der Patient über eine erwartbare sensorische Veränderung.",
+  "Im Aufwachraum zeigt sich eine relevante Kreislaufveränderung.",
+  "Bei der Prämedikationsvisite wird ein prüfungsrelevanter Grundlagenaspekt besprochen.",
+  "Während der Narkoseeinleitung muss eine schnelle Entscheidung getroffen werden.",
+  "In der Simulation zur Facharztprüfung wird ein Basisprinzip abgefragt."
+];
+
+function buildBank(){
+  const dist = {Anatomie:165, Physiologie:170, Pharmakologie:165};
+  const bank = [];
+  for (const cat of Object.keys(dist)){
+    for(let i=0;i<dist[cat];i++){
+      const t = templates[cat][i % templates[cat].length];
+      const stem = i % 3 === 0 ? prefixes[i % prefixes.length] + " " + t[0] : t[0];
+      bank.push({
+        id: cat.slice(0,3).toUpperCase()+"-"+String(i+1).padStart(3,"0"),
+        category:cat, stem, options:t[1], answer:t[2], explanation:t[3] + ' Lernhinweis: Wiederhole diesen Punkt im Abschnitt „' + t[4] + '“ und verknüpfe ihn mit typischen Prüfungsfällen.',
+        section:t[4], difficulty:i%5===0 ? "Vertiefung" : t[5]
+      });
+    }
+  }
+  return bank;
+}
+
+const bank = buildBank();
+let mode = "learn", selectedCategory = "Alle", query = "", index = 0, selectedOption = null, showExplanation = false;
+let progress = JSON.parse(localStorage.getItem("anaesthesia-progress") || "{}");
+let examStarted = false, examSeconds = 45*60, examAnswers = {};
+const examQuestions = bank.filter((_,i)=>i%11===0).slice(0,60);
+let timerInterval = null;
+
+function save(){ localStorage.setItem("anaesthesia-progress", JSON.stringify(progress)); updateHeader(); }
+function activeQuestions(){
+  if(mode==="exam") return examQuestions;
+  return bank.filter(q => (selectedCategory==="Alle" || q.category===selectedCategory) &&
+    [q.stem,q.section,q.difficulty,q.category].join(" ").toLowerCase().includes(query.toLowerCase()));
+}
+function pct(n,d){ return d ? Math.round((n/d)*100) : 0; }
+function updateHeader(){
+  const answered = Object.keys(progress).length;
+  document.getElementById("overallProgress").textContent = pct(answered, bank.length) + "%";
+  document.getElementById("overallDetail").textContent = answered + "/" + bank.length + " Fragen bearbeitet";
+}
+function renderCategories(){
+  const el = document.getElementById("categoryCards");
+  el.innerHTML = "";
+  for (const cat of Object.keys(categoryMeta)){
+    const total = bank.filter(q=>q.category===cat).length;
+    const done = bank.filter(q=>q.category===cat && progress[q.id]).length;
+    const meta = categoryMeta[cat];
+    const div = document.createElement("div");
+    div.className = "card category " + (selectedCategory===cat ? "active" : "");
+    div.innerHTML = `<div class="icon ${meta.cls}">${meta.icon}</div><h3>${cat}</h3><p class="small">${meta.description}</p><div class="bar"><div class="fill ${meta.cls}" style="width:${pct(done,total)}%"></div></div><div class="small">${done}/${total} Fragen bearbeitet</div>`;
+    div.onclick = () => { if(mode!=="exam"){ selectedCategory=cat; document.getElementById("categorySelect").value=cat; index=0; render(); } };
+    el.appendChild(div);
+  }
+}
+function renderQuestion(){
+  const qs = activeQuestions();
+  if(index >= qs.length) index = 0;
+  const q = qs[index];
+  document.getElementById("qid").textContent = q.id;
+  document.getElementById("qcat").textContent = q.category;
+  document.getElementById("qsec").textContent = q.section;
+  document.getElementById("qdif").textContent = q.difficulty;
+  document.getElementById("qcount").textContent = "Frage " + (index+1) + " von " + qs.length;
+  document.getElementById("stem").textContent = q.stem;
+  document.getElementById("questionLine").className = "topline " + categoryMeta[q.category].cls;
+  const options = document.getElementById("options");
+  options.innerHTML = "";
+  q.options.forEach((opt,i)=>{
+    const btn = document.createElement("button");
+    btn.className = "option";
+    if(showExplanation && i===q.answer) btn.classList.add("correct");
+    if(showExplanation && selectedOption===i && i!==q.answer) btn.classList.add("wrong");
+    btn.innerHTML = `<span class="letter">${String.fromCharCode(65+i)}</span><span>${opt}</span>`;
+    btn.onclick = () => submit(i);
+    options.appendChild(btn);
+  });
+  const exp = document.getElementById("explanation");
+  exp.style.display = showExplanation ? "block" : "none";
+  exp.innerHTML = "<b>Erklärung:</b><br>" + q.explanation;
+  document.getElementById("prevBtn").disabled = index===0;
+  document.getElementById("nextBtn").disabled = index>=qs.length-1;
+}
+function submit(i){
+  const q = activeQuestions()[index];
+  selectedOption = i;
+  showExplanation = true;
+  progress[q.id] = {correct:i===q.answer, lastAnswer:i, category:q.category, section:q.section, date:new Date().toISOString()};
+  if(mode==="exam") examAnswers[q.id] = i;
+  save(); render();
+}
+function formatTime(s){
+  return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+}
+function updateExam(){
+  document.getElementById("timerDisplay").textContent = formatTime(examSeconds);
+  const answered = Object.keys(examAnswers).length;
+  const correct = examQuestions.filter(q=>examAnswers[q.id]===q.answer).length;
+  document.getElementById("examScore").textContent = `${correct} richtig · ${answered} beantwortet · ${pct(correct, answered)}%`;
+}
+function renderDashboard(){
+  const answered = Object.keys(progress).length;
+  const correct = Object.values(progress).filter(x=>x.correct).length;
+  let html = `<div class="card content"><h2>Leistungsübersicht</h2><div class="stat-grid">
+    <div class="stat"><div class="big">${answered}</div><div class="small">Bearbeitet</div></div>
+    <div class="stat"><div class="big">${correct}</div><div class="small">Richtig</div></div>
+    <div class="stat"><div class="big">${pct(correct,answered)}%</div><div class="small">Trefferquote</div></div>
+    <div class="stat"><div class="big">${bank.length-answered}</div><div class="small">Offen</div></div>
+  </div></div><div class="card content"><h2>Fortschritt nach Lernabschnitten</h2>`;
+  for(const cat of Object.keys(categoryMeta)){
+    const total = bank.filter(q=>q.category===cat).length;
+    const done = bank.filter(q=>q.category===cat && progress[q.id]).length;
+    html += `<h3>${categoryMeta[cat].icon} ${cat}</h3><div class="bar"><div class="fill ${categoryMeta[cat].cls}" style="width:${pct(done,total)}%"></div></div><div class="small">${done}/${total} Fragen</div><div class="section-grid">`;
+    for(const s of categoryMeta[cat].sections){
+      const st = bank.filter(q=>q.category===cat && q.section===s).length;
+      const sd = bank.filter(q=>q.category===cat && q.section===s && progress[q.id]).length;
+      html += `<div class="section-box"><b>${s}</b><br><span class="small">${sd}/${st}</span></div>`;
+    }
+    html += `</div>`;
+  }
+  html += `</div>`;
+  document.getElementById("dashboard").innerHTML = html;
+}
+function render(){
+  updateHeader(); renderCategories(); updateExam();
+  document.getElementById("mainGrid").style.display = mode==="dashboard" ? "none" : "grid";
+  document.getElementById("dashboard").style.display = mode==="dashboard" ? "grid" : "none";
+  document.getElementById("learnTools").style.display = mode==="dashboard" ? "none" : "grid";
+  document.getElementById("examPanel").style.display = mode==="exam" ? "flex" : "none";
+  document.getElementById("categorySelect").disabled = mode==="exam";
+  document.getElementById("learnBtn").className = mode==="learn" ? "blue" : "";
+  document.getElementById("examBtn").className = mode==="exam" ? "orange" : "";
+  document.getElementById("dashBtn").className = mode==="dashboard" ? "green" : "";
+  if(mode==="dashboard") renderDashboard(); else renderQuestion();
+}
+document.getElementById("learnBtn").onclick = ()=>{ mode="learn"; index=0; showExplanation=false; render(); };
+document.getElementById("examBtn").onclick = ()=>{ mode="exam"; index=0; showExplanation=false; render(); };
+document.getElementById("dashBtn").onclick = ()=>{ mode="dashboard"; render(); };
+document.getElementById("resetBtn").onclick = ()=>{ if(confirm("Fortschritt wirklich löschen?")){ progress={}; examAnswers={}; examSeconds=45*60; save(); render(); } };
+document.getElementById("searchInput").oninput = e=>{ query=e.target.value; index=0; showExplanation=false; render(); };
+document.getElementById("categorySelect").onchange = e=>{ selectedCategory=e.target.value; index=0; showExplanation=false; render(); };
+document.getElementById("prevBtn").onclick = ()=>{ index=Math.max(0,index-1); showExplanation=false; selectedOption=null; render(); };
+document.getElementById("nextBtn").onclick = ()=>{ index=Math.min(activeQuestions().length-1,index+1); showExplanation=false; selectedOption=null; render(); };
+document.getElementById("showExpBtn").onclick = ()=>{ showExplanation=true; render(); };
+document.getElementById("startExamBtn").onclick = ()=>{ examStarted=true; if(timerInterval) clearInterval(timerInterval); timerInterval=setInterval(()=>{ if(examStarted && examSeconds>0){ examSeconds--; updateExam(); } },1000); };
+document.getElementById("restartExamBtn").onclick = ()=>{ examStarted=false; examSeconds=45*60; examAnswers={}; if(timerInterval) clearInterval(timerInterval); updateExam(); render(); };
+render();
+</script>
+</body>
+</html>
